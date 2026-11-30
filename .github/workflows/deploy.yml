@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# 只保留最新一次构建，避免多次推送并发写 main 导致 push 被拒
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: true
+
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
@@ -46,4 +51,15 @@ jobs:
           git config user.email "actions@github.com"
           git add -A
           git commit -m "chore: deploy static build [skip ci]" || echo "no changes to commit"
-          git push origin HEAD:main
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected, rebasing onto origin/main (attempt $i)"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; git reset --hard origin/main; }
+            sleep 3
+          done
+          echo "failed to push after 5 attempts"
+          exit 1
