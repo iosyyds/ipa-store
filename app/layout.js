@@ -1,4 +1,5 @@
 import './style.css';
+import './pages.css';
 import Navbar from '@/components/Navbar';
 import Tabbar from '@/components/Tabbar';
 import Providers from '@/components/Providers';
