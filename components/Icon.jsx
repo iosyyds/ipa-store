@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { API } from '@/lib/api';
 import { firstChar } from '@/lib/utils';
 
-export default function Icon({ app, className = 'feed-icon' }) {
+export default function Icon({ app, className = 'app-icon' }) {
   const [failed, setFailed] = useState(false);
   const src = app && app.icon ? API.fileUrl(app.icon) : '';
   const showPh = !src || failed;

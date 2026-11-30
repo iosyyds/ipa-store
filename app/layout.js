@@ -1,6 +1,4 @@
 import './style.css';
-import './feed.css';
-import './glass.css';
 import Navbar from '@/components/Navbar';
 import Tabbar from '@/components/Tabbar';
 import Providers from '@/components/Providers';
@@ -43,7 +41,7 @@ export const viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: 'cover',
-  themeColor: '#0a84ff',
+  themeColor: '#f4f4f6',
 };
 
 export default function RootLayout({ children }) {

@@ -70,33 +70,31 @@ function CategoryInner() {
       </div>
 
       {error ? (
-        <div className="today-empty">
+        <div className="list-empty">
           <div>无法连接数据接口</div>
-          <div style={{ marginTop: 8, fontSize: 13 }}>请稍后重试或检查后端服务</div>
+          <small>请稍后重试，或检查后端服务</small>
         </div>
       ) : loading && list.length === 0 ? (
-        <div className="today-empty">加载中…</div>
+        <div className="list-empty">加载中…</div>
       ) : list.length === 0 ? (
-        <div className="today-empty">该分类下暂无应用</div>
+        <div className="list-empty">该分类下暂无应用</div>
       ) : (
         <>
-          <div className="today-card list-card">
+          <div className="app-list-card">
             {list.map((a) => (
-              <div key={a.id} className="feed-row" onClick={() => router.push(`/app?id=${a.id}`)}>
-                <Icon app={a} className="feed-icon" />
-                <div className="feed-meta">
-                  <h4>{a.name}</h4>
-                  <div className="feed-desc">
-                    {a.short_desc || a.version || ''}
-                  </div>
+              <div key={a.id} className="app-row" onClick={() => router.push(`/app?id=${a.id}`)}>
+                <Icon app={a} className="app-icon" />
+                <div className="app-info">
+                  <div className="app-name">{a.name}</div>
+                  <div className="app-sub">{a.short_desc || a.category_name || 'iOS 应用'}</div>
                 </div>
-                <span className="feed-view">获取</span>
+                <span className="get-pill">获取</span>
               </div>
             ))}
           </div>
           {list.length < total && (
-            <div className="today-more">
-              <button className="feed-view" style={{ padding: '11px 28px' }} disabled={loading} onClick={() => setPage((p) => p + 1)}>
+            <div className="list-more">
+              <button className="more-btn" disabled={loading} onClick={() => setPage((p) => p + 1)}>
                 {loading ? '加载中…' : '加载更多'}
               </button>
             </div>
@@ -109,7 +107,7 @@ function CategoryInner() {
 
 export default function CategoryPage() {
   return (
-    <Suspense fallback={<div className="today-empty">加载中…</div>}>
+    <Suspense fallback={<div className="list-empty">加载中…</div>}>
       <CategoryInner />
     </Suspense>
   );
