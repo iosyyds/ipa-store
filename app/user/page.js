@@ -103,41 +103,44 @@ export default function UserPage() {
   if (!profile) return <div className="empty">加载中…</div>;
 
   return (
-    <div className="container" style={{ paddingTop: 18 }}>
-      <div className="profile-grid">
-        <div className="card">
-          <div className="profile-head">
-            <img
-              className="profile-avatar"
-              alt="头像"
-              src={profile.avatar ? API.fileUrl(profile.avatar) : '/default-avatar.svg'}
-            />
-            <div className="profile-id">
-              <h3 className="profile-name">{profile.nickname || profile.username}</h3>
-              <div className="profile-badges">
-                <span className="uid-pill">ID {profile.uid}</span>
-                <span className="uname">@{profile.username}</span>
-              </div>
-            </div>
-          </div>
-          <div className="profile-rows">
-            <div className="profile-row">
-              <svg className="pr-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 1.6 7.6 5.4 7.6-5.4H4.4zM4 8.2V17.4h16V8.2l-8 5.7-8-5.7z" /></svg>
-              <span className="pr-text">{profile.email || '未绑定邮箱'}</span>
-            </div>
-            <div className="profile-row">
-              <svg className="pr-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 9v10h14V9H5z" /></svg>
-              <span className="pr-text">注册于 {profile.created_at}</span>
-            </div>
-          </div>
-          <div style={{ marginTop: 16, display: 'flex', gap: 10 }}>
-            <button className="btn btn-ghost" style={{ flex: 1 }} onClick={onLogout}>退出登录</button>
+    <div className="page-wrap">
+      <header className="profile-hero">
+        <img
+          className="profile-avatar"
+          alt="头像"
+          src={profile.avatar ? API.fileUrl(profile.avatar) : '/default-avatar.svg'}
+        />
+        <div className="profile-id">
+          <div className="profile-name">{profile.nickname || profile.username}</div>
+          <div className="profile-badges">
+            <span className="uid-pill">ID {profile.uid}</span>
+            <span className="uname">@{profile.username}</span>
           </div>
         </div>
+      </header>
 
-        <div className="card">
-          <h3 style={{ fontSize: 16, marginBottom: 4 }}>兑换授权码</h3>
-          <p className="muted" style={{ fontSize: 12, marginBottom: 12 }}>输入卡密后即可下载对应应用</p>
+      <section className="group">
+        <h2 className="group-title">我的授权码 · {licenses.length}</h2>
+        <div className="group-card">
+          {licenses.length ? licenses.map((l, i) => (
+            <div key={i} className="lic-row">
+              <div className="lic-top">
+                <span className="lic-code">{l.code}</span>
+                <LicStatusTag l={l} />
+              </div>
+              <div className="lic-sub">
+                {Number(l.scope) === 1 ? (l.app_name || '指定应用') : '通用授权'} · 到期 {l.expires_at || '永久'}
+              </div>
+            </div>
+          )) : (
+            <div className="list-empty" style={{ padding: '32px 20px' }}>还没有授权码</div>
+          )}
+        </div>
+      </section>
+
+      <section className="group">
+        <h2 className="group-title">兑换授权码</h2>
+        <div className="group-card pad">
           <div style={{ display: 'flex', gap: 8 }}>
             <input
               className="input"
@@ -145,86 +148,90 @@ export default function UserPage() {
               value={redeemCode}
               onChange={(e) => setRedeemCode(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && onRedeem()}
-              placeholder="请输入授权码"
+              placeholder="输入卡密"
             />
-            <button className="btn btn-primary" onClick={onRedeem}>兑换</button>
+            <button className="btn btn-primary" style={{ flex: 'none', padding: '0 20px' }} onClick={onRedeem}>
+              兑换
+            </button>
+          </div>
+          <p className="lic-sub" style={{ marginTop: 9 }}>兑换后即可下载对应的受限应用</p>
+        </div>
+      </section>
+
+      <section className="group">
+        <h2 className="group-title">下载记录 · {logs.length}</h2>
+        <div className="group-card">
+          {logs.length ? logs.slice(0, logLimit).map((l, i) => (
+            <div key={i} className="log-row">
+              <div className="log-main">
+                <div className="log-app">{l.app_name || '—'}</div>
+                <div className="log-time">{l.created_at}</div>
+              </div>
+              <div className="log-right">
+                {l.license_id
+                  ? <span className="tag tag-orange">授权</span>
+                  : <span className="tag tag-green">免费</span>}
+                <span className="log-ip">{l.ip}</span>
+              </div>
+            </div>
+          )) : (
+            <div className="list-empty" style={{ padding: '32px 20px' }}>暂无下载记录</div>
+          )}
+          {logs.length > logLimit && (
+            <div className="table-more">
+              <button className="more-btn" onClick={() => setLogLimit((v) => v + 10)}>
+                加载更多（剩余 {logs.length - logLimit} 条）
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="group">
+        <h2 className="group-title">账户</h2>
+        <div className="group-card">
+          <div className="row-item">
+            <span className="row-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+                <path d="M3 6.5l9 6.5 9-6.5" />
+              </svg>
+            </span>
+            <span className="row-label">邮箱</span>
+            <span className="row-value">{profile.email || '未绑定'}</span>
+          </div>
+          <div className="row-item">
+            <span className="row-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2.5" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+              </svg>
+            </span>
+            <span className="row-label">注册时间</span>
+            <span className="row-value">{profile.created_at}</span>
+          </div>
+          <div className="row-item" onClick={onLogout} style={{ cursor: 'pointer' }}>
+            <span className="row-label" style={{ color: 'var(--red)', fontWeight: 560 }}>退出登录</span>
           </div>
         </div>
+      </section>
 
-        <div className="card">
-          <h3 style={{ fontSize: 16, marginBottom: 12 }}>修改密码</h3>
+      <section className="group">
+        <h2 className="group-title">修改密码</h2>
+        <div className="group-card pad">
           <div className="field">
             <label>原密码</label>
             <input className="input" type="password" value={oldP} onChange={(e) => setOldP(e.target.value)} />
           </div>
-          <div className="field">
+          <div className="field" style={{ marginBottom: 12 }}>
             <label>新密码（至少 6 位）</label>
             <input className="input" type="password" value={newP} onChange={(e) => setNewP(e.target.value)} />
           </div>
-          <button className="btn btn-primary" onClick={onPassword}>保存新密码</button>
+          <button className="btn btn-primary" style={{ width: '100%', height: 46 }} onClick={onPassword}>
+            保存新密码
+          </button>
         </div>
-
-        <div className="card" style={{ padding: 0 }}>
-          <div style={{ padding: '16px 18px' }}>
-            <h3 style={{ fontSize: 16 }}>我的授权码（{licenses.length}）</h3>
-          </div>
-          <div className="table-wrap">
-            <table className="resp-table">
-              <thead>
-                <tr><th>授权码</th><th>状态</th><th>适用</th><th>到期</th></tr>
-              </thead>
-              <tbody>
-                {licenses.length ? licenses.map((l, i) => (
-                  <tr key={i}>
-                    <td className="lic-code" data-label="授权码">{l.code}</td>
-                    <td data-label="状态"><LicStatusTag l={l} /></td>
-                    <td data-label="适用">{Number(l.scope) === 1 ? (l.app_name || '指定应用') : '通用'}</td>
-                    <td className="muted" data-label="到期">{l.expires_at || '永久'}</td>
-                  </tr>
-                )) : (
-                  <tr><td colSpan={4}><div className="empty">暂无授权码</div></td></tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div className="card" style={{ padding: 0, marginTop: 16 }}>
-        <div style={{ padding: '16px 18px' }}>
-          <h3 style={{ fontSize: 16 }}>我的下载记录（{logs.length}）</h3>
-        </div>
-        <div className="table-wrap">
-          <table className="resp-table">
-            <thead>
-              <tr><th>时间</th><th>应用</th><th>方式</th><th>IP</th></tr>
-            </thead>
-            <tbody>
-              {logs.length ? logs.slice(0, logLimit).map((l, i) => (
-                <tr key={i}>
-                  <td className="muted" data-label="时间">{l.created_at}</td>
-                  <td data-label="应用">{l.app_name || '—'}</td>
-                  <td data-label="方式">
-                    {l.license_id
-                      ? <span className="tag tag-orange">授权</span>
-                      : <span className="tag tag-green">免费</span>}
-                  </td>
-                  <td className="muted" data-label="IP">{l.ip}</td>
-                </tr>
-              )) : (
-                <tr><td colSpan={4}><div className="empty">暂无下载记录</div></td></tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-        {logs.length > logLimit && (
-          <div className="table-more">
-            <button className="more-btn" onClick={() => setLogLimit((v) => v + 10)}>
-              加载更多（剩余 {logs.length - logLimit} 条）
-            </button>
-          </div>
-        )}
-      </div>
+      </section>
     </div>
   );
 }
