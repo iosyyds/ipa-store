@@ -1,0 +1,223 @@
+/* ============================================================
+ * 甜甜-IPA应用库 · 视觉系统 v2（登录 / 共享账号 / 自助签名）
+ * ============================================================ */
+
+/* ---------- 登录 ---------- */
+.login-wrap {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex; flex-direction: column;
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 40px var(--pad) 24px;
+}
+.login-logo {
+  width: 64px; height: 64px; border-radius: 17px; margin: 0 auto 22px;
+  overflow: hidden; background: var(--fill);
+  box-shadow: 0 8px 24px -10px rgba(12, 12, 15, 0.4), 0 0 0 1px var(--hairline);
+}
+.login-logo img { width: 100%; height: 100%; object-fit: cover; }
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 26px;
+  box-shadow: var(--sh-2);
+  padding: 24px 20px 20px;
+}
+.login-card h1, .login-card h2 {
+  font-size: 22px; font-weight: 700; letter-spacing: -0.03em; text-align: center;
+}
+.login-card .muted {
+  display: block; margin-top: 7px; margin-bottom: 20px;
+  font-size: 12.5px; color: var(--ink-2); text-align: center; line-height: 1.6;
+}
+
+/* ---------- 兼容别名 ---------- */
+.btn-primary {
+  background: var(--ink); color: #fff;
+  box-shadow: 0 8px 20px -10px rgba(12, 12, 15, 0.6);
+}
+.btn-primary:active { background: #2a2a32; }
+
+.seg {
+  display: flex; gap: 2px; padding: 3px;
+  background: var(--fill); border-radius: 12px;
+}
+.seg button {
+  flex: 1; height: 34px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 580; color: var(--ink-2);
+  transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+.seg button.active {
+  background: var(--surface); color: var(--ink); font-weight: 640;
+  box-shadow: 0 1px 2px rgba(12, 12, 15, 0.08), 0 4px 10px -6px rgba(12, 12, 15, 0.16);
+}
+
+/* ---------- 共享账号 / 小火箭 ---------- */
+.accounts-wrap {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 26px var(--pad) 0;
+}
+.accounts-title {
+  font-size: 32px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.12;
+}
+.accounts-sub {
+  margin: 8px 0 20px; font-size: 13px; color: var(--ink-2); line-height: 1.6;
+}
+
+.account-warn {
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px 14px; margin-bottom: 16px;
+  border-radius: var(--r-md);
+  background: #fffaf3;
+  border: 1px solid rgba(217, 119, 6, 0.18);
+}
+.account-warn-icon { flex: none; display: flex; color: var(--orange); }
+.account-warn-icon svg { width: 20px; height: 20px; }
+.account-warn-text { font-size: 13px; font-weight: 600; line-height: 1.45; color: #8a4a06; }
+
+.account-list {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+  overflow: hidden;
+  padding: 0;
+}
+.account-row {
+  position: relative; display: flex; align-items: center; gap: 13px;
+  padding: 13px 15px;
+  background: transparent;
+  border: none; border-radius: 0; box-shadow: none;
+  transition: background 0.15s;
+}
+.account-row + .account-row::before {
+  content: ''; position: absolute; left: 70px; right: 0; top: 0;
+  height: 0.5px; background: var(--hairline);
+}
+.account-row:active { background: #f7f7f9; transform: none; }
+.account-row-icon {
+  flex: none; width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink); background: var(--fill);
+}
+.account-row-icon svg { width: 21px; height: 21px; }
+.account-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.account-row-name {
+  font-size: 14.5px; font-weight: 580; letter-spacing: -0.012em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.account-row-desc {
+  font-size: 11.5px; color: var(--ink-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.account-row-chevron { flex: none; display: flex; color: var(--ink-4); }
+.account-row-chevron svg { width: 16px; height: 16px; }
+
+/* 未授权锁态 */
+.account-lock {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 36px 24px;
+  margin-top: 10px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--sh-2);
+}
+.account-lock-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 62px; height: 62px; margin-bottom: 16px;
+  border-radius: 18px;
+  color: var(--indigo);
+  background: rgba(75, 70, 201, 0.1);
+}
+.account-lock-icon svg { width: 30px; height: 30px; }
+.account-lock-title {
+  font-size: 19px; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 8px;
+}
+.account-lock-desc {
+  font-size: 13px; line-height: 1.6; color: var(--ink-2); margin: 0 0 20px;
+}
+.account-lock-actions { display: flex; flex-direction: column; gap: 9px; width: 100%; }
+.account-lock-actions .btn { width: 100%; }
+
+/* ---------- 自助签名 ---------- */
+.sign-seg { margin: 6px 0 16px; }
+.sign-steps { display: flex; flex-direction: column; gap: 12px; }
+.sign-card { padding: 18px; border-radius: var(--r-xl); }
+.sign-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.sign-step-head strong { font-size: 14.5px; font-weight: 660; letter-spacing: -0.02em; }
+.sign-step-no {
+  flex: none; width: 22px; height: 22px; display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--ink); color: #fff;
+  font-size: 11px; font-weight: 650;
+}
+
+.sign-file { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.sign-file:first-of-type { margin-top: 0; }
+.sign-file-btn {
+  flex: none; padding: 8px 14px; border-radius: 9px;
+  background: var(--fill); color: var(--ink);
+  font-size: 12.5px; font-weight: 620;
+  transition: background 0.15s, transform 0.12s;
+}
+.sign-file-btn:active { transform: scale(0.95); background: rgba(12, 12, 15, 0.09); }
+.sign-file-btn:disabled { opacity: 0.5; }
+.sign-file-name {
+  flex: 1; min-width: 0; font-size: 12px; color: var(--ink-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.sign-meta { display: flex; flex-direction: column; gap: 10px; }
+.sign-meta div { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; }
+.sign-meta span { flex: none; width: 72px; color: var(--ink-3); font-size: 12px; }
+.sign-meta b { flex: 1; min-width: 0; font-weight: 580; word-break: break-all; }
+.sign-placeholder { margin: 4px 0; font-size: 12.5px; color: var(--ink-3); }
+.sign-pass { margin-top: 12px; }
+
+.sign-action { margin-top: 2px; }
+.sign-result {
+  padding: 18px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--sh-2);
+}
+.sign-result-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.sign-result-icon {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--green-soft); color: var(--green);
+}
+.sign-result-icon svg { width: 23px; height: 23px; }
+.sign-result-head strong { display: block; font-size: 16px; font-weight: 680; letter-spacing: -0.02em; }
+.sign-result-head p { margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.sign-result .btn-block { margin-top: 10px; }
+
+.sign-records { display: flex; flex-direction: column; gap: 8px; }
+.sign-record {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--sh-1);
+}
+.sign-record-main { flex: 1; min-width: 0; }
+.sign-record-main strong {
+  display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.015em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sign-record-main p {
+  margin-top: 3px; font-size: 11.5px; color: var(--ink-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sign-record-err { color: var(--red) !important; }
+.sign-record-time { display: block; margin-top: 4px; font-size: 10.5px; color: var(--ink-3); }
+.sign-record-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.sign-dl-btn {
+  padding: 6px 15px; border-radius: 999px;
+  background: var(--ink); color: #fff;
+  font-size: 12px; font-weight: 620;
+  transition: transform 0.12s, background 0.15s;
+}
+.sign-dl-btn:active { transform: scale(0.94); background: #2a2a32; }
