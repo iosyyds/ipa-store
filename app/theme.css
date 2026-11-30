@@ -33,6 +33,14 @@
 .tab-item-home:active svg { transform: scale(0.93); }
 .tab-item-home.active { color: var(--blue); }
 
+/* ---------- 版心：类别 / 分类内页 / 个人中心 与首页对齐 ---------- */
+.cat-page, .cat-detail, .page-wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
 /* ---------- 类别页 ---------- */
 .cat-page .page-head { padding: 26px 0 16px; }
 .cat-page .page-head h1 { font-size: 30px; }
@@ -73,13 +81,13 @@
 .cat-card.is-dark .cat-arrow::after { border-color: rgba(255, 255, 255, 0.86); }
 
 /* ---------- 分类内页 ---------- */
-.cat-nav { padding-top: 18px; }
+.cat-nav { padding-top: 16px; }
 .cat-nav .back-btn {
   width: 36px; height: 36px; padding: 0; margin-bottom: 0;
   border-radius: 50%; justify-content: center;
 }
 .cat-nav .back-btn svg { width: 18px; height: 18px; }
-.cat-detail-head { padding: 14px 0 16px; }
+.cat-detail-head { padding: 12px 0 16px; }
 .cat-detail-head h1 {
   font-size: 30px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.15;
 }
@@ -158,6 +166,11 @@
 .tag-red { background: var(--red-soft); color: var(--red); }
 .tag-orange { background: var(--orange-soft); color: var(--orange); }
 
+/* ---------- 登录卡片节奏 ---------- */
+.login-card .seg { margin: 2px 0 18px; }
+.login-card .field label { margin-bottom: 6px; }
+.login-card .btn-block { margin-top: 6px; }
+
 /* ---------- 底部弹层 ---------- */
 .mask {
   position: fixed; inset: 0; z-index: 200;
@@ -216,6 +229,12 @@
   .profile-name { font-size: 21px; }
   .profile-avatar { width: 54px; height: 54px; }
   .cat-name { font-size: 15.5px; }
+}
+
+/* ---------- 桌面端 ---------- */
+@media (min-width: 700px) {
+  .cat-grid { gap: 12px; }
+  .cat-name { font-size: 18px; }
 }
 
 @media (hover: hover) {
